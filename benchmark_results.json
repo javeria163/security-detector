@@ -1,0 +1,477 @@
+{
+  "passed": 20,
+  "failed": 0,
+  "accuracy": "100.0%",
+  "results": [
+    {
+      "id": 1,
+      "name": "SQL Injection - String Concatenation",
+      "expected": "sql-injection",
+      "detected": [
+        "sql-injection"
+      ],
+      "vulnerabilities": [
+        {
+          "type": "sql-injection",
+          "line": 3,
+          "severity": "CRITICAL",
+          "description": "User input directly concatenated into SQL query",
+          "vulnerable_code": "query = \"SELECT * FROM users WHERE id = \" + user_id",
+          "fixed_code": "cursor.execute('SELECT * FROM users WHERE id = ?', (user_id,))",
+          "cve": "CVE-2023-23375",
+          "cvss": 9.8,
+          "fix_description": "Use parameterized queries or prepared statements"
+        }
+      ],
+      "status": "\u2705 PASSED",
+      "passed": true
+    },
+    {
+      "id": 2,
+      "name": "SQL Injection - Format String",
+      "expected": "sql-injection",
+      "detected": [
+        "sql-injection",
+        "hardcoded-secrets"
+      ],
+      "vulnerabilities": [
+        {
+          "type": "sql-injection",
+          "line": 3,
+          "severity": "CRITICAL",
+          "description": "User input directly concatenated into SQL query",
+          "vulnerable_code": "query = f\"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'\"",
+          "fixed_code": "cursor.execute('SELECT * FROM users WHERE username = ? AND password = ?', (username, password))",
+          "cve": "CVE-2023-23375",
+          "cvss": 9.8,
+          "fix_description": "Use parameterized queries or prepared statements"
+        },
+        {
+          "type": "hardcoded-secrets",
+          "line": 3,
+          "severity": "HIGH",
+          "description": "Hardcoded password in SQL query",
+          "vulnerable_code": "query = f\"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'\"",
+          "fixed_code": "cursor.execute('SELECT * FROM users WHERE username = ? AND password = ?', (username, password))",
+          "cve": "CVE-2023-27043",
+          "cvss": 7.5,
+          "fix_description": "Use environment variables or secret managers"
+        }
+      ],
+      "status": "\u2705 PASSED",
+      "passed": true
+    },
+    {
+      "id": 3,
+      "name": "XSS - innerHTML",
+      "expected": "xss",
+      "detected": [
+        "xss"
+      ],
+      "vulnerabilities": [
+        {
+          "type": "xss",
+          "line": 3,
+          "severity": "CRITICAL",
+          "description": "User input directly assigned to innerHTML, allowing for XSS attacks",
+          "vulnerable_code": "document.getElementById('output').innerHTML = userInput;",
+          "fixed_code": "document.getElementById('output').textContent = userInput;",
+          "cve": "CVE-2023-25690",
+          "cvss": 8.1,
+          "fix_description": "Sanitize and escape all user inputs before rendering"
+        }
+      ],
+      "status": "\u2705 PASSED",
+      "passed": true
+    },
+    {
+      "id": 4,
+      "name": "XSS - document.write",
+      "expected": "xss",
+      "detected": [
+        "xss"
+      ],
+      "vulnerabilities": [
+        {
+          "type": "xss",
+          "line": 3,
+          "severity": "CRITICAL",
+          "description": "User input directly concatenated into HTML output",
+          "vulnerable_code": "document.write('<h1>Welcome ' + name + '</h1>');",
+          "fixed_code": "const h1 = document.createElement('h1'); h1.textContent = 'Welcome ' + name; document.body.appendChild(h1);",
+          "cve": "CVE-2023-25690",
+          "cvss": 8.1,
+          "fix_description": "Sanitize and escape all user inputs before rendering"
+        }
+      ],
+      "status": "\u2705 PASSED",
+      "passed": true
+    },
+    {
+      "id": 5,
+      "name": "Hardcoded Password",
+      "expected": "hardcoded-secrets",
+      "detected": [
+        "hardcoded-secrets"
+      ],
+      "vulnerabilities": [
+        {
+          "type": "hardcoded-secrets",
+          "line": 3,
+          "severity": "CRITICAL",
+          "description": "Hardcoded password in the code",
+          "vulnerable_code": "password = \"supersecret123\"",
+          "fixed_code": "password = os.environ.get('DB_PASSWORD') or input('Enter password: ')",
+          "cve": "CVE-2023-27043",
+          "cvss": 7.5,
+          "fix_description": "Use environment variables or secret managers"
+        }
+      ],
+      "status": "\u2705 PASSED",
+      "passed": true
+    },
+    {
+      "id": 6,
+      "name": "Hardcoded API Key",
+      "expected": "hardcoded-secrets",
+      "detected": [
+        "hardcoded-secrets"
+      ],
+      "vulnerabilities": [
+        {
+          "type": "hardcoded-secrets",
+          "line": 3,
+          "severity": "CRITICAL",
+          "description": "API key is hardcoded in the code",
+          "vulnerable_code": "api_key = \"sk-abc123xyz789secret\"",
+          "fixed_code": "api_key = os.environ.get('API_KEY') or 'default_api_key'",
+          "cve": "CVE-2023-27043",
+          "cvss": 7.5,
+          "fix_description": "Use environment variables or secret managers"
+        }
+      ],
+      "status": "\u2705 PASSED",
+      "passed": true
+    },
+    {
+      "id": 7,
+      "name": "Command Injection - os.system",
+      "expected": "command-injection",
+      "detected": [
+        "command-injection"
+      ],
+      "vulnerabilities": [
+        {
+          "type": "command-injection",
+          "line": 3,
+          "severity": "CRITICAL",
+          "description": "User input directly concatenated into system command",
+          "vulnerable_code": "os.system(\"ping \" + hostname)",
+          "fixed_code": "import subprocess; subprocess.run(['ping', hostname])",
+          "cve": "CVE-2023-28708",
+          "cvss": 9.8,
+          "fix_description": "Never pass user input to shell commands, use subprocess with lists"
+        }
+      ],
+      "status": "\u2705 PASSED",
+      "passed": true
+    },
+    {
+      "id": 8,
+      "name": "Command Injection - subprocess shell",
+      "expected": "command-injection",
+      "detected": [
+        "command-injection"
+      ],
+      "vulnerabilities": [
+        {
+          "type": "command-injection",
+          "line": 3,
+          "severity": "CRITICAL",
+          "description": "User input directly executed as a shell command",
+          "vulnerable_code": "subprocess.run(user_input, shell=True)",
+          "fixed_code": "subprocess.run(user_input.split(), shell=False)",
+          "cve": "CVE-2023-28708",
+          "cvss": 9.8,
+          "fix_description": "Never pass user input to shell commands, use subprocess with lists"
+        }
+      ],
+      "status": "\u2705 PASSED",
+      "passed": true
+    },
+    {
+      "id": 9,
+      "name": "Path Traversal",
+      "expected": "path-traversal",
+      "detected": [
+        "path-traversal"
+      ],
+      "vulnerabilities": [
+        {
+          "type": "path-traversal",
+          "line": 3,
+          "severity": "HIGH",
+          "description": "User input directly concatenated into file path, allowing potential access to sensitive files",
+          "vulnerable_code": "with open('/var/www/' + filename) as f:",
+          "fixed_code": "import os\nwith open(os.path.join('/var/www/', filename)) as f:\n    # Additional validation and sanitization of filename should be performed",
+          "cve": "CVE-2023-29007",
+          "cvss": 7.8,
+          "fix_description": "Validate and sanitize file paths, use allowlists"
+        }
+      ],
+      "status": "\u2705 PASSED",
+      "passed": true
+    },
+    {
+      "id": 10,
+      "name": "Insecure Deserialization - pickle",
+      "expected": "insecure-deserialization",
+      "detected": [
+        "insecure-deserialization"
+      ],
+      "vulnerabilities": [
+        {
+          "type": "insecure-deserialization",
+          "line": 3,
+          "severity": "CRITICAL",
+          "description": "Insecure deserialization using pickle.loads() can lead to code execution",
+          "vulnerable_code": "return pickle.loads(data)",
+          "fixed_code": "import json; return json.loads(data)",
+          "cve": "CVE-2023-21839",
+          "cvss": 9.8,
+          "fix_description": "Never deserialize untrusted data, use safe formats like JSON"
+        }
+      ],
+      "status": "\u2705 PASSED",
+      "passed": true
+    },
+    {
+      "id": 11,
+      "name": "Weak Cryptography - MD5",
+      "expected": "weak-cryptography",
+      "detected": [
+        "weak-cryptography"
+      ],
+      "vulnerabilities": [
+        {
+          "type": "weak-cryptography",
+          "line": 3,
+          "severity": "HIGH",
+          "description": "MD5 is a weak hashing algorithm and should not be used for password storage",
+          "vulnerable_code": "return hashlib.md5(password.encode()).hexdigest()",
+          "fixed_code": "import bcrypt; return bcrypt.hashpw(password.encode(), bcrypt.gensalt())",
+          "cve": "CVE-2023-23914",
+          "cvss": 7.5,
+          "fix_description": "Use strong algorithms: AES-256, SHA-256, bcrypt for passwords"
+        }
+      ],
+      "status": "\u2705 PASSED",
+      "passed": true
+    },
+    {
+      "id": 12,
+      "name": "Weak Cryptography - SHA1",
+      "expected": "weak-cryptography",
+      "detected": [
+        "weak-cryptography"
+      ],
+      "vulnerabilities": [
+        {
+          "type": "weak-cryptography",
+          "line": 3,
+          "severity": "HIGH",
+          "description": "SHA1 is considered a weak cryptographic hash function and should not be used for security purposes",
+          "vulnerable_code": "return hashlib.sha1(str(user_id).encode()).hexdigest()",
+          "fixed_code": "import hashlib; return hashlib.sha256(str(user_id).encode()).hexdigest()",
+          "cve": "CVE-2023-23914",
+          "cvss": 7.5,
+          "fix_description": "Use strong algorithms: AES-256, SHA-256, bcrypt for passwords"
+        }
+      ],
+      "status": "\u2705 PASSED",
+      "passed": true
+    },
+    {
+      "id": 13,
+      "name": "Insecure Random",
+      "expected": "insecure-random",
+      "detected": [
+        "insecure-random"
+      ],
+      "vulnerabilities": [
+        {
+          "type": "insecure-random",
+          "line": 3,
+          "severity": "MEDIUM",
+          "description": "Using random.randint for generating session tokens, which is not cryptographically secure",
+          "vulnerable_code": "return str(random.randint(100000, 999999))",
+          "fixed_code": "import secrets; return str(secrets.randbelow(900000) + 100000)",
+          "cve": "CVE-2023-25136",
+          "cvss": 5.9,
+          "fix_description": "Use secrets module or os.urandom() for security-sensitive randomness"
+        }
+      ],
+      "status": "\u2705 PASSED",
+      "passed": true
+    },
+    {
+      "id": 14,
+      "name": "XXE Injection",
+      "expected": "xxe",
+      "detected": [
+        "xxe"
+      ],
+      "vulnerabilities": [
+        {
+          "type": "xxe",
+          "line": 3,
+          "severity": "CRITICAL",
+          "description": "XML External Entity (XXE) vulnerability due to parsing untrusted XML data",
+          "vulnerable_code": "tree = xml.etree.ElementTree.parse(xml_data)",
+          "fixed_code": "import defusedxml.ElementTree as ET; tree = ET.fromstring(xml_data)",
+          "cve": "CVE-2023-20860",
+          "cvss": 9.1,
+          "fix_description": "Disable external entity processing in XML parsers"
+        }
+      ],
+      "status": "\u2705 PASSED",
+      "passed": true
+    },
+    {
+      "id": 15,
+      "name": "Open Redirect",
+      "expected": "open-redirect",
+      "detected": [
+        "open-redirect"
+      ],
+      "vulnerabilities": [
+        {
+          "type": "open-redirect",
+          "line": 2,
+          "severity": "HIGH",
+          "description": "Unvalidated redirect to user-provided URL",
+          "vulnerable_code": "return redirect(request.GET.get('next', '/'))",
+          "fixed_code": "return redirect('/' if request.GET.get('next') not in allowed_urls else request.GET.get('next', '/'))",
+          "cve": "CVE-2023-24329",
+          "cvss": 6.1,
+          "fix_description": "Validate redirect URLs against an allowlist"
+        }
+      ],
+      "status": "\u2705 PASSED",
+      "passed": true
+    },
+    {
+      "id": 16,
+      "name": "Insecure Deserialization - yaml",
+      "expected": "insecure-deserialization",
+      "detected": [
+        "insecure-deserialization"
+      ],
+      "vulnerabilities": [
+        {
+          "type": "insecure-deserialization",
+          "line": 3,
+          "severity": "CRITICAL",
+          "description": "Insecure deserialization of YAML data using yaml.load()",
+          "vulnerable_code": "return yaml.load(config_data)",
+          "fixed_code": "return yaml.safe_load(config_data)",
+          "cve": "CVE-2023-21839",
+          "cvss": 9.8,
+          "fix_description": "Never deserialize untrusted data, use safe formats like JSON"
+        }
+      ],
+      "status": "\u2705 PASSED",
+      "passed": true
+    },
+    {
+      "id": 17,
+      "name": "SQL Injection - ORM Raw Query",
+      "expected": "sql-injection",
+      "detected": [
+        "sql-injection"
+      ],
+      "vulnerabilities": [
+        {
+          "type": "sql-injection",
+          "line": 3,
+          "severity": "CRITICAL",
+          "description": "User input directly concatenated into SQL query",
+          "vulnerable_code": "query = \"SELECT * FROM users WHERE name LIKE '%\" + search_term + \"%'\"",
+          "fixed_code": "cursor.execute('SELECT * FROM users WHERE name LIKE ?', ('%' + search_term + '%',))",
+          "cve": "CVE-2023-23375",
+          "cvss": 9.8,
+          "fix_description": "Use parameterized queries or prepared statements"
+        }
+      ],
+      "status": "\u2705 PASSED",
+      "passed": true
+    },
+    {
+      "id": 18,
+      "name": "XSS - Template Injection",
+      "expected": "xss",
+      "detected": [
+        "xss"
+      ],
+      "vulnerabilities": [
+        {
+          "type": "xss",
+          "line": 4,
+          "severity": "CRITICAL",
+          "description": "User input directly concatenated into HTML template",
+          "vulnerable_code": "return render_template_string('<h1>Hello ' + name + '</h1>')",
+          "fixed_code": "return render_template_string('<h1>Hello {{ name }}</h1>', name=name)",
+          "cve": "CVE-2023-25690",
+          "cvss": 8.1,
+          "fix_description": "Sanitize and escape all user inputs before rendering"
+        }
+      ],
+      "status": "\u2705 PASSED",
+      "passed": true
+    },
+    {
+      "id": 19,
+      "name": "Command Injection - eval",
+      "expected": "command-injection",
+      "detected": [
+        "command-injection",
+        "xss"
+      ],
+      "vulnerabilities": [
+        {
+          "type": "command-injection",
+          "line": 3,
+          "severity": "CRITICAL",
+          "description": "User input directly evaluated, allowing for command injection",
+          "vulnerable_code": "result = eval(input(\"Enter expression: \"))",
+          "fixed_code": "import ast; try: result = ast.literal_eval(input(\"Enter expression: \")) except ValueError: print(\"Invalid input\"); result = None",
+          "cve": "CVE-2023-28708",
+          "cvss": 9.8,
+          "fix_description": "Never pass user input to shell commands, use subprocess with lists"
+        },
+        {
+          "type": "xss",
+          "line": 3,
+          "severity": "CRITICAL",
+          "description": "User input directly evaluated, allowing for cross-site scripting",
+          "vulnerable_code": "result = eval(input(\"Enter expression: \"))",
+          "fixed_code": "import ast; try: result = ast.literal_eval(input(\"Enter expression: \")) except ValueError: print(\"Invalid input\"); result = None",
+          "cve": "CVE-2023-25690",
+          "cvss": 8.1,
+          "fix_description": "Sanitize and escape all user inputs before rendering"
+        }
+      ],
+      "status": "\u2705 PASSED",
+      "passed": true
+    },
+    {
+      "id": 20,
+      "name": "Safe Code - No Vulnerability",
+      "expected": "none",
+      "detected": [],
+      "vulnerabilities": [],
+      "status": "\u2705 PASSED",
+      "passed": true
+    }
+  ]
+}
